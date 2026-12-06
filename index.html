@@ -78,8 +78,28 @@
     long-term trend. <strong>The rules are the product. The coin pool is disclosed, and fixed in the
     indicator.</strong></p>
     <p style="border-left:3px solid var(--acc);padding:8px 12px;background:var(--card);border-radius:4px">Want to follow
-    it? Navigator is free on request on TradingView: message <b>EnzoBlack</b> your TradingView username.
+    it? <span class="if-no-access-form">Navigator is free on request on TradingView: message <b>EnzoBlack</b> your TradingView username.</span><span class="if-access-form" style="display:none">Navigator is free on TradingView. <a href="#access">Request access below</a>: one field, your TradingView username.</span>
     <a href="https://www.tradingview.com/script/q2W9ikzs-Vero-Compass-Navigator-Asset-Allocation-Strategy/">Navigator on TradingView</a></p>
+  </section>
+
+  <!-- One-step access (draft, branch access-form). Shown only once ACCESS_FORM below holds a real form address, so the
+       page never shows a form that goes nowhere (the old email form did, and was removed in f1d4d6d). -->
+  <section id="access" class="if-access-form" style="display:none">
+    <h2>Get Navigator (free)</h2>
+    <div class="card">
+      <p style="margin-top:0">Navigator is free. Enter your TradingView username and you'll be added to the script on
+      TradingView, usually within a day. No email, no payment.</p>
+      <form class="signup" id="access-form" method="post" target="access-sink">
+        <input type="text" id="access-user" required minlength="2" maxlength="40" pattern="@?[A-Za-z0-9_.\-]+"
+               placeholder="Your TradingView username" aria-label="Your TradingView username" autocomplete="off">
+        <button class="btn" type="submit">Request access</button>
+      </form>
+      <iframe name="access-sink" title="access request" style="display:none"></iframe>
+      <p id="access-done" style="display:none;margin:10px 0 0"><strong>Thanks.</strong> You'll be added on TradingView,
+      usually within a day. The script then shows in TradingView under Indicators → Invite-only scripts.</p>
+      <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Your username is used only to add you to the script on
+      TradingView.</p>
+    </div>
   </section>
 
   <section>
@@ -218,7 +238,7 @@
       <li><strong>The backtest</strong> — load the Vero Compass indicator on TradingView and read its
       historical calls and figures directly, computed on your own chart from your own data feed. No trust in
       me required. The indicator: <a href="https://www.tradingview.com/script/q2W9ikzs-Vero-Compass-Navigator-Asset-Allocation-Strategy/">Vero Compass Navigator on TradingView</a>
-      <span style="color:var(--mut)">(invite-only; ask for access there)</span>.</li>
+      <span style="color:var(--mut)" class="if-no-access-form">(invite-only; ask for access there)</span><span style="color:var(--mut);display:none" class="if-access-form">(invite-only and free; <a href="#access">request access above</a>)</span>.</li>
       <li><strong>The live record:</strong> the log above <em>is</em> the forward record. Each call is pushed
       to this public repository the day it is logged. Commit times are set by our own computer, so what dates
       an entry is the push itself: from that day on, anyone could see and copy it.</li>
@@ -531,6 +551,27 @@ Promise.all([
 }).catch(function(){
   document.getElementById("timeline").innerHTML = '<span class="meta">Could not load the version timeline.</span>';
 });
+</script>
+<script>
+// One-step access request (draft, branch access-form). The form posts to a Google Form owned by the author; the answer
+// loads in a hidden frame, so the visitor stays here. Until BOTH values are filled in, nothing about the form is shown
+// and the page keeps the "message EnzoBlack" line.
+//   action: https://docs.google.com/forms/d/e/<FORM ID>/formResponse
+//   field:  entry.<N>  (the username question's field name, read from the form's own page)
+var ACCESS_FORM = { action: "", field: "" };
+(function () {
+  if (!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/formResponse$/.test(ACCESS_FORM.action) ||
+      !/^entry\.\d+$/.test(ACCESS_FORM.field)) return;
+  var form = document.getElementById("access-form"), user = document.getElementById("access-user");
+  form.action = ACCESS_FORM.action;
+  user.name = ACCESS_FORM.field;
+  Array.prototype.forEach.call(document.querySelectorAll(".if-no-access-form"), function (e) { e.style.display = "none"; });
+  Array.prototype.forEach.call(document.querySelectorAll(".if-access-form"), function (e) { e.style.display = ""; });
+  form.addEventListener("submit", function () {
+    user.value = user.value.trim().replace(/^@/, "");
+    setTimeout(function () { form.style.display = "none"; document.getElementById("access-done").style.display = ""; }, 300);
+  });
+})();
 </script>
 </body>
 </html>
