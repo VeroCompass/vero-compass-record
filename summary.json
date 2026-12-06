@@ -1,17 +1,17 @@
 {
-  "generated_utc": "2026-12-05",
-  "valued_as_of": "2026-12-04",
+  "generated_utc": "2026-12-06",
+  "valued_as_of": "2026-12-05",
   "inception": "2026-08-02",
   "calls_logged": 11,
   "note": "Every figure here is computed from calls.json and public prices by scripts/build_summary.py. Nothing on this page is hand-written.",
-  "days_live": 125,
+  "days_live": 126,
   "return_since_inception": -0.2597259403235762,
   "worst_drawdown_so_far": 0.3084469486264749,
   "current_drawdown": 0.3084469486264749,
   "drawdown_basis": "daily — every day between calls is measured",
-  "days_in_cash": 29,
+  "days_in_cash": 30,
   "days_invested": 96,
-  "pct_time_in_cash": 0.232,
+  "pct_time_in_cash": 0.23809523809523808,
   "curve_points": 97,
   "curve": [
     [
@@ -399,7 +399,7 @@
       0.740274
     ],
     [
-      "2026-12-04",
+      "2026-12-05",
       0.740274
     ]
   ],
@@ -535,7 +535,7 @@
     },
     {
       "from": "2026-11-12",
-      "to": "2026-12-04",
+      "to": "2026-12-05",
       "held": {
         "CASH": 100
       },
@@ -545,7 +545,7 @@
     }
   ],
   "unpriced_periods": [],
-  "btc_buy_hold_same_window": -0.15870599686582998,
-  "vs_btc": -0.10101994345774623,
-  "ahead_of_btc": false
+  "btc_buy_hold_same_window": -0.27575045384978425,
+  "vs_btc": 0.01602451352620804,
+  "ahead_of_btc": true
 }
