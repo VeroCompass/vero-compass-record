@@ -88,15 +88,15 @@
     <h2>Get Navigator (free)</h2>
     <div class="card">
       <p style="margin-top:0">Navigator is free. Enter your TradingView username and you'll be added to the script on
-      TradingView, usually within a day. No email, no payment.</p>
+      TradingView soon. No email, no payment.</p>
       <form class="signup" id="access-form" method="post" target="access-sink">
         <input type="text" id="access-user" required minlength="2" maxlength="40" pattern="@?[A-Za-z0-9_.\-]+"
                placeholder="Your TradingView username" aria-label="Your TradingView username" autocomplete="off">
         <button class="btn" type="submit">Request access</button>
       </form>
       <iframe name="access-sink" title="access request" style="display:none"></iframe>
-      <p id="access-done" style="display:none;margin:10px 0 0"><strong>Thanks.</strong> You'll be added on TradingView,
-      usually within a day. The script then shows in TradingView under Indicators → Invite-only scripts.</p>
+      <p id="access-done" style="display:none;margin:10px 0 0"><strong>Thanks.</strong> You'll be added on TradingView
+      soon. The script then shows in TradingView under Indicators → Invite-only scripts.</p>
       <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Your username is used only to add you to the script on
       TradingView.</p>
     </div>
@@ -558,7 +558,8 @@ Promise.all([
 // and the page keeps the "message EnzoBlack" line.
 //   action: https://docs.google.com/forms/d/e/<FORM ID>/formResponse
 //   field:  entry.<N>  (the username question's field name, read from the form's own page)
-var ACCESS_FORM = { action: "", field: "" };
+var ACCESS_FORM = { action: "https://docs.google.com/forms/d/e/1FAIpQLSc4ZAOGrEmd-SQLV4AYOWoqv5Xz4GgtEYIGMcPhGxszkKnhTw/formResponse",
+                    field: "entry.565126225" };   // the form's one question, "TradingView username" (checked 2026-12-08)
 (function () {
   if (!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/formResponse$/.test(ACCESS_FORM.action) ||
       !/^entry\.\d+$/.test(ACCESS_FORM.field)) return;
